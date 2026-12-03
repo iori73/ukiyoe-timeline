@@ -22,7 +22,8 @@ OUT = os.path.join(ROOT, 'src/data/v2/artworks.json')
 AIC_DIR = os.path.join(ROOT, 'public/images/artworks/aic')
 DOWNLOADS = os.path.expanduser(sys.argv[sys.argv.index('--downloads') + 1] if '--downloads' in sys.argv else '~/Downloads')
 
-# Recommended selection (Claude, 2026-11-09), order = display order; first = the era's entry work.
+# Recommended selection (Claude, 2026-11-09). Display order is by year (owner, 2026-12-03, issue #14);
+# works with the same year keep the order listed here. The first (earliest) is the era's entry work.
 FEATURED = {
     '01': ['1942.60', '1925.1689', '1925.1702', 'JIB65', 'JIB85a–c'],
     '02': ['1925.1726', 'JP3075', 'JP680', '1925.1740', '1925.1734'],
@@ -183,7 +184,7 @@ def main():
                 'id': f'{eid}-{acc}',
                 'era': eid,
                 'featured': acc in feat,
-                'order': feat.index(acc) if acc in feat else 100 + int(c['year_sort']),
+                'order': int(c['year_sort']) * 10 + feat.index(acc) if acc in feat else 100000 + int(c['year_sort']),
                 'url': url,
                 'title_ja': c.get('title_ja') or c['title_en'],
                 'title_ja_source': c.get('title_ja_source', 'museum'),
