@@ -202,9 +202,12 @@ details.v2-era-sec__more[open] > :not(summary) { animation: v2-reveal 700ms var(
 .v2-era-sec__more dt { color: var(--on-dark-sub); font-size: var(--text-min); padding-top: 3px; }
 .v2-era-sec__more dd { margin: 0; color: var(--on-dark-body); }
 
-/* Works: natural proportions, a loose staggered run (a print seller's front, not a grid) */
-.v2-works { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: var(--space-xl); }
-.v2-work { break-inside: avoid; margin: 0 0 var(--space-xl); padding-top: var(--stagger, 0); }
+/* Works: natural proportions, a loose staggered run (a print seller's front).
+   Grid, not CSS columns: columns fill top-to-bottom, so a 5-work era read 1,2 | 3 | 4,5 with a hole
+   in the middle (owner, 2026-12-02). Rows keep the list order left→right, then down; the per-card
+   --stagger still loosens each row. align-items: start keeps every image at its own height. */
+.v2-works { list-style: none; margin: 0 0 var(--space-xl); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-xl); row-gap: var(--space-xl); align-items: start; }
+.v2-work { margin: 0; min-width: 0; padding-top: var(--stagger, 0); }
 .v2-work__btn { display: grid; gap: 6px; width: 100%; padding: 0; background: none; border: 0; color: inherit; text-align: left; cursor: zoom-in; font: inherit; }
 .v2-work__img { display: block; background: var(--surface-on-dark); }
 .v2-work__img img { display: block; width: 100%; height: auto; transition: transform var(--duration-slow) var(--ease-ukiyoe); }
@@ -284,8 +287,8 @@ details.v2-era-sec__more[open] > :not(summary) { animation: v2-reveal 700ms var(
   .v2-era-sec { padding: var(--space-2xl) var(--space-md) 0; scroll-margin-top: calc(var(--v2-header-h, 80px) + 76px); }
   .v2-era-sec__more dl { grid-template-columns: 1fr; gap: 4px; }
   .v2-era-sec__more dd { margin-bottom: var(--space-sm); }
-  .v2-works { columns: 2; column-gap: var(--space-md); }
-  .v2-work { margin-bottom: var(--space-lg); padding-top: calc(var(--stagger, 0px) / 2); }
+  .v2-works { margin-bottom: var(--space-lg); grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-md); row-gap: var(--space-lg); }
+  .v2-work { padding-top: calc(var(--stagger, 0px) / 2); }
   .v2-summary { padding: 0 var(--space-md); }
   .v2-summary__rows a { grid-template-columns: 1fr; gap: 6px; }
   .v2-sheet__panel {
