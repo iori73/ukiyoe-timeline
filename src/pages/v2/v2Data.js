@@ -22,7 +22,7 @@ export function usePeriods() { return PERIODS }
 
 const byEra = (yearStart) => ERAS.find((e) => e.year_start === Number(yearStart))
 
-/** The era's featured works (shown first; the first is the era's entry work). */
+/** The era's featured works, oldest first (the first is the era's entry work). */
 export function getArtworksForPeriod(yearStart) {
   const e = byEra(yearStart)
   return e ? ARTWORKS.filter((w) => w.era === e.id && w.featured) : []
