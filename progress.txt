@@ -3,8 +3,14 @@
 # 機能完成後、セッション終了時に必ず更新してください。
 
 ## 現在のステータス
-- フェーズ: 2026-11-09 に v2 を本番の / と /timeline に置き換え（旧デザインは /a に保存）。色の割合の測定と作品の日本語題の確認が残り
-- 最終更新: 2026-11-09 16:40（最新は末尾「2026-11-09 16:40」節）
+- フェーズ: v2 が本番の / と /timeline（2026-11-09〜、旧デザインは /a）。本番は main b4f5ff7（PR #7〜#11）
+- 最終更新: 2026-12-03（最新は末尾「2026-12-02 — /timeline の作品の並び」節）
+- merge 待ち（河野さんの OK が要る）:
+  - PR #12 v2-remaining-todos（2026-11-12〜）: 時代の入口 1＋3＋3、和題の確認、色の割合、場面→時代のリンク
+  - PR #13 fix/v2-works-row-order（2026-12-02、下書き）: 作品一覧を段組み→行で流す grid に。プレビュー https://ukiyoe-timeline-git-fix-v2-works-row-order-yoriss67s-projects.vercel.app/timeline
+- 河野さんの判断待ち: 上段の注目作品を年代順に並べ替えるか（今は build_artworks_v2.py で選んだ順、1 点目＝時代の入口の作品）
+- merge 後にやること: 本番 /timeline を 1440・1024・768・390 で確認／ポートフォリオのケーススタディの画像 timeline-era-v2-{jp,en}・timeline-showcase-v2・timeline-after-{jp,en} を撮り直す（段組みの並びが写っている）／Figma 293:27 の同期
+- 注意: ~/Documents/Ukiyoe のローカル clone は古く、git status（未追跡の走査）と git fetch が止まる。`gh repo clone` した新しい clone で作業する
 
 ## 完了済み
 
